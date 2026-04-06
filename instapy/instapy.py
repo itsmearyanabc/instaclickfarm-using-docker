@@ -7,6 +7,7 @@ from selenium import webdriver
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver import DesiredCapabilities
+from webdriver_manager.chrome import ChromeDriverManager
 
 from .clarifai_util import check_image
 from .comment_util import comment_image
@@ -30,7 +31,7 @@ from .feed_util import get_like_on_feed
 class InstaPy:
     """Class to be instantiated to use the script"""
 
-    def __init__(self, username=None, password=None, nogui=False, selenium_local_session=True):
+    def __init__(self, username=None, password=None, nogui=False, selenium_local_session=True, proxy=None):
         if nogui:
             self.display = Display(visible=0, size=(800, 600))
             self.display.start()
@@ -42,6 +43,7 @@ class InstaPy:
         self.username = username or environ.get('INSTA_USER')
         self.password = password or environ.get('INSTA_PW')
         self.nogui = nogui
+        self.proxy = proxy
 
         self.do_comment = False
         self.comment_percentage = 0
@@ -80,11 +82,12 @@ class InstaPy:
         if self.aborting:
             return self
 
-        chromedriver_location = './assets/chromedriver'
         chrome_options = Options()
         chrome_options.add_argument('--dns-prefetch-disable')
         chrome_options.add_argument('--no-sandbox')
         chrome_options.add_argument('--lang=en-US')
+        if self.proxy:
+            chrome_options.add_argument(f'--proxy-server={self.proxy}')
         
         # managed_default_content_settings.images = 2: Disable images load, this setting can improve pageload & save bandwidth
         # default_content_setting_values.notifications = 2: Disable notifications
@@ -99,7 +102,14 @@ class InstaPy:
             }
         }
         chrome_options.add_experimental_option('prefs', chrome_prefs)
-        self.browser = webdriver.Chrome(chromedriver_location, chrome_options=chrome_options)
+        
+        chromedriver_location = ChromeDriverManager().install()
+        try:
+            from selenium.webdriver.chrome.service import Service
+            self.browser = webdriver.Chrome(service=Service(chromedriver_location), options=chrome_options)
+        except TypeError:
+            self.browser = webdriver.Chrome(chromedriver_location, chrome_options=chrome_options)
+            
         self.browser.implicitly_wait(25)
         self.logFile.write('Session started - %s\n' \
                            % (datetime.now().strftime('%Y-%m-%d %H:%M:%S')))

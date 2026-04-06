@@ -1,37 +1,46 @@
-"""Module only used for the login part of the script"""
-from .time_util import sleep
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import TimeoutException, NoSuchElementException
 from selenium.webdriver.common.action_chains import ActionChains
-
+import time
 
 def login_user(browser, username, password):
-    """Logins the user with the given username and password"""
+    """Logins the user with the given username and password using robust selectors"""
     browser.get('https://www.instagram.com')
+    wait = WebDriverWait(browser, 15)
 
-    # Changes instagram language to english, to ensure no errors ensue from having the site on a different language
-    browser.find_element_by_xpath("//footer[@class='_oofbn']/div[@class='_mhrsk _pcuq6']/nav["
-                                  "@class='_p1gbi']/ul[@class='_fh0f2']/li[@class='_fw3ds'][10]/"
-                                  "span[@class='_17z9g _c4mil']/select[@class='_nif11']/option"
-                                  "[text()='English']").click()
+    try:
+        # Wait for the username input to be present and interactable
+        user_input = wait.until(EC.element_to_be_clickable((By.NAME, "username")))
+        pass_input = browser.find_element(By.NAME, "password")
 
-    # Check if the first div is 'Create an Account' or 'Log In'
-    login_elem = browser.find_element_by_xpath("//article/div/div/p/a[text()='Log in']")
-    if login_elem is not None:
-        action = ActionChains(browser).move_to_element(login_elem).click().perform()
+        # Use ActionChains for more human-like typing or direct send_keys
+        user_input.clear()
+        user_input.send_keys(username)
+        time.sleep(1) # Small delay for bot evasion
+        pass_input.clear()
+        pass_input.send_keys(password)
 
-    # Enter username and password and logs the user in
-    # Sometimes the element name isn't 'Username' and 'Password' (valid for placeholder too)
-    inputs = browser.find_elements_by_xpath("//form/div/input")
-    action = ActionChains(browser).move_to_element(inputs[0]).click().send_keys(username) \
-        .move_to_element(inputs[1]).click().send_keys(password).perform()
+        # Find the login button - usually type=submit within the form
+        login_button = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "button[type='submit']")))
+        login_button.click()
 
-    login_button = browser.find_element_by_xpath("//form/span/button[text()='Log in']")
-    action = ActionChains(browser).move_to_element(login_button).click().perform()
+        time.sleep(5) # Wait for page load after login
 
-    sleep(2)
+        # Check for successful login by verifying if 'Log in' button is gone or if nav elements exist
+        try:
+            wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "svg[aria-label='Home'], svg[aria-label='Search']")))
+            return True
+        except TimeoutException:
+            # Maybe it asked to save info or notification
+            if "save login info" in browser.page_source.lower() or "not now" in browser.page_source.lower():
+                return True
+            return False
 
-    # Check if user is logged-in (If there's two 'nav' elements)
-    nav = browser.find_elements_by_xpath('//nav')
-    if len(nav) == 2:
-        return True
-    else:
+    except TimeoutException:
+        print("Login page did not load or elements not found.")
+        return False
+    except Exception as e:
+        print(f"Error during login: {e}")
         return False

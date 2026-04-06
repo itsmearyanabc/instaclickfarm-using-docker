@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaPy Pro | Command Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar glass">
+            <div class="brand">
+                <div class="logo">IP</div>
+                <h2>InstaPy<span>Pro</span></h2>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#" class="active">Dashboard</a>
+                <a href="#" id="import-trigger">Intelligence Ingestion</a>
+            </nav>
+
+            <div class="sidebar-stats">
+                <div class="stat-mini">
+                    <label>Proxy Health</label>
+                    <div class="bar"><div class="fill" style="width: 85%"></div></div>
+                </div>
+                <div class="stat-mini">
+                    <label>Active Threads</label>
+                    <span id="side-active-count">0</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <header class="top-bar">
+                <div class="search-box glass">
+                    <input type="text" placeholder="Search accounts or campaigns...">
+                </div>
+                <div class="system-status">
+                    <span class="status-dot online"></span> API: Connected
+                </div>
+            </header>
+
+            <div class="content-body">
+                <section class="workers-section">
+                    <div class="section-header">
+                        <h3>Active Cluster Threads</h3>
+                        <div class="worker-badges">
+                            <span class="badge primary"><span id="active-count">0</span> Active</span>
+                        </div>
+                    </div>
+                    <div id="worker-list" class="worker-grid">
+                        <!-- Dynamic Workers -->
+                    </div>
+                </section>
+
+                <section class="stats-grid">
+                    <div class="stat-card glass">
+                        <label>Account Pool</label>
+                        <h4 id="accounts-count">0</h4>
+                    </div>
+                    <div class="stat-card glass">
+                        <label>Proxy Pool</label>
+                        <h4 id="proxy-count">0</h4>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Right Panel: Actions -->
+        <section class="actions-panel glass">
+            <div class="action-tabs">
+                <button class="tab-btn active" data-tab="boost">Targeted Boost</button>
+                <button class="tab-btn" data-tab="config">Global Config</button>
+            </div>
+
+            <div class="tab-content" id="boost-tab">
+                <h3>Engagement Booster</h3>
+                <p class="subtitle">Enter a Reel or Post URL to launch a targeted engagement strike.</p>
+                
+                <form id="boost-form">
+                    <div class="field">
+                        <label>Target URL</label>
+                        <input type="url" id="b-url" placeholder="https://www.instagram.com/reel/..." required>
+                    </div>
+                    <div class="field">
+                        <label>Deployment Count</label>
+                        <input type="number" id="b-amount" value="5" min="1">
+                    </div>
+                    <button type="submit" class="btn primary-glow">Initiate Boost</button>
+                    <div id="boost-msg" class="msg"></div>
+                </form>
+            </div>
+
+            <div class="action-footer">
+                <label>Add Single Account</label>
+                <form id="add-account-form" class="compact-form">
+                    <input type="text" id="a-username" placeholder="Username" required>
+                    <input type="password" id="a-password" placeholder="Password" required>
+                    <button type="submit" class="btn icon-btn">+</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modals -->
+    <div id="import-modal" class="modal-overlay">
+        <div class="modal glass">
+            <header>
+                <h3>Intelligence Ingestion</h3>
+                <button class="close-modal">&times;</button>
+            </header>
+            <div class="drop-zone" id="drop-zone">
+                <div class="icon">📁</div>
+                <p>Drag & Drop files or click to upload</p>
+                <span>Supports PDF, XLSX, CSV, TXT</span>
+                <input type="file" id="file-input" hidden multiple>
+            </div>
+            <div id="import-results" class="import-results"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

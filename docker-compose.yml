@@ -1,16 +1,27 @@
- version: '3'
- services:
-   web:
-     command: python docker_quickstart.py
-     environment:
-       - PYTHONUNBUFFERED=0
-     build:
-       context: .
-       dockerfile: ./docker_conf/python/Dockerfile
-     depends_on:
-       - selenium
-   selenium:
-       image: selenium/standalone-chrome-debug
-       ports:
-         - "5900:5900"
-       shm_size: 128M
+
+services:
+  web:
+    command: uvicorn backend:app --host 0.0.0.0 --port 8000
+    environment:
+      - PYTHONUNBUFFERED=0
+      - REDIS_HOST=redis
+    ports:
+      - "8000:8000"
+    build:
+      context: .
+      dockerfile: ./docker_conf/python/Dockerfile
+    depends_on:
+      - selenium
+      - redis
+    volumes:
+      - ./frontend:/backend/frontend
+  redis:
+    image: redis:alpine
+    ports:
+      - "6378:6379"
+  selenium:
+    image: selenium/standalone-chrome-debug
+    ports:
+      - "5900:5900"
+      - "4444:4444"
+    shm_size: 128M

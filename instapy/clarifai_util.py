@@ -1,15 +1,26 @@
 """Module which handles the clarifai api and checks
 the image for invalid content"""
-from clarifai.client import ClarifaiApi
+try:
+    from clarifai.rest import ClarifaiApp
+except ImportError:
+    ClarifaiApp = None
 
 
 def check_image(browser, clarifai_id, clarifai_secret, img_tags, full_match=False):
     """Uses the link to the image to check for invalid content in the image"""
-    clarifai_api = ClarifaiApi(clarifai_id, clarifai_secret)
+    if ClarifaiApp is None:
+        print("Clarifai library not found. Please install it to use image checking.")
+        return True, []
+
+    # In v2, Clarifai switched to API Keys, but we can still init with ID/Secret
+    app = ClarifaiApp(client_id=clarifai_id, client_secret=clarifai_secret)
+    model = app.public_models.general_model
 
     img_link = get_imagelink(browser)
-    result = clarifai_api.tag_image_urls(img_link)
-    clarifai_tags = result['results'][0]['result']['tag']['classes']
+    result = model.predict_by_url(url=img_link)
+    
+    # Extract tags from v2 response format
+    clarifai_tags = [concept['name'] for concept in result['outputs'][0]['data']['concepts']]
 
     for (tags, should_comment, comments) in img_tags:
         if should_comment:

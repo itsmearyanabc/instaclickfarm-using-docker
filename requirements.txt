@@ -1,4 +1,15 @@
-selenium
-clarifai
+selenium~=3.141.0
+clarifai<3.0.0
 pyvirtualdisplay
 emoji
+fastapi
+uvicorn
+pydantic
+webdriver-manager
+requests
+redis
+pandas
+openpyxl
+pdfplumber
+python-multipart
+async-timeout
