@@ -1,15 +1,29 @@
-/scripts/
-/examples/
-/docs/
-/docker_conf/
-/assets/
-/setup.py
+# Build artifacts
+__pycache__/
+*.pyc
+*.pyo
+.git/
+.gitignore
 
-/LICENSE
-/.gitignore
-/docker-prod.yml
-/docker-compose.yml
-/.dockerignore
-/docker-dev.yml
-/docker-allinone.yml
-/README.md
+# Dev files
+scratch/
+docs/
+examples/
+scripts/
+assets/
+setup.py
+test_full.py
+
+# Docker configs (not needed inside container)
+docker-*.yml
+.dockerignore
+
+# Docs
+LICENSE
+README.md
+
+# Data (mounted as volume instead)
+data/
+
+# Logs
+logs/

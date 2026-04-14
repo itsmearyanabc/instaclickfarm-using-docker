@@ -1,12 +1,14 @@
 """OS Modules environ method to get the setup vars from the Environment"""
+import os
+import sys
 from datetime import datetime
 from os import environ
 from random import randint
-from pyvirtualdisplay import Display
+
 from selenium import webdriver
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.chrome.options import Options
-from selenium.webdriver import DesiredCapabilities
+from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
 
 from .clarifai_util import check_image
@@ -32,12 +34,26 @@ class InstaPy:
     """Class to be instantiated to use the script"""
 
     def __init__(self, username=None, password=None, nogui=False, selenium_local_session=True, proxy=None):
+        # pyvirtualdisplay is only available / useful on Linux (for headless display).
+        # On Windows/macOS we skip it silently.
+        self.display = None
         if nogui:
-            self.display = Display(visible=0, size=(800, 600))
-            self.display.start()
+            if sys.platform.startswith('linux'):
+                try:
+                    from pyvirtualdisplay import Display
+                    self.display = Display(visible=0, size=(800, 600))
+                    self.display.start()
+                except ImportError:
+                    print("[InstaPy] pyvirtualdisplay not installed; running without virtual display.")
+                except Exception as e:
+                    print(f"[InstaPy] Could not start virtual display: {e}")
+            else:
+                print("[InstaPy] nogui=True is only supported on Linux; ignoring on this OS.")
 
         self.browser = None
 
+        # Ensure logs directory exists
+        os.makedirs('./logs', exist_ok=True)
         self.logFile = open('./logs/logFile.txt', 'a')
 
         self.username = username or environ.get('INSTA_USER')
@@ -86,33 +102,35 @@ class InstaPy:
         chrome_options.add_argument('--dns-prefetch-disable')
         chrome_options.add_argument('--no-sandbox')
         chrome_options.add_argument('--lang=en-US')
+        chrome_options.add_argument('--disable-dev-shm-usage')
         if self.proxy:
             chrome_options.add_argument(f'--proxy-server={self.proxy}')
-        
-        # managed_default_content_settings.images = 2: Disable images load, this setting can improve pageload & save bandwidth
+
+        # managed_default_content_settings.images = 2: Disable images load
         # default_content_setting_values.notifications = 2: Disable notifications
-        # credentials_enable_service & password_manager_enabled = false: Ignore save password prompt from chrome
+        # credentials_enable_service & password_manager_enabled = false: Ignore save password prompt
         chrome_prefs = {
-            'intl.accept_languages': 'en-US', 
+            'intl.accept_languages': 'en-US',
             'profile.managed_default_content_settings.images': 2,
-            'profile.default_content_setting_values.notifications' : 2,
+            'profile.default_content_setting_values.notifications': 2,
             'credentials_enable_service': False,
             'profile': {
                 'password_manager_enabled': False
             }
         }
         chrome_options.add_experimental_option('prefs', chrome_prefs)
-        
+        # Suppress automation flags
+        chrome_options.add_experimental_option('excludeSwitches', ['enable-automation'])
+        chrome_options.add_experimental_option('useAutomationExtension', False)
+
         chromedriver_location = ChromeDriverManager().install()
-        try:
-            from selenium.webdriver.chrome.service import Service
-            self.browser = webdriver.Chrome(service=Service(chromedriver_location), options=chrome_options)
-        except TypeError:
-            self.browser = webdriver.Chrome(chromedriver_location, chrome_options=chrome_options)
-            
+        self.browser = webdriver.Chrome(
+            service=Service(chromedriver_location),
+            options=chrome_options
+        )
+
         self.browser.implicitly_wait(25)
-        self.logFile.write('Session started - %s\n' \
-                           % (datetime.now().strftime('%Y-%m-%d %H:%M:%S')))
+        self.logFile.write('Session started - %s\n' % (datetime.now().strftime('%Y-%m-%d %H:%M:%S')))
 
         return self
 
@@ -121,11 +139,15 @@ class InstaPy:
         if self.aborting:
             return self
 
-        self.browser = webdriver.Remote(command_executor=selenium_url,
-                                        desired_capabilities=DesiredCapabilities.CHROME)
+        # DesiredCapabilities is deprecated in Selenium 4; use Options directly
+        from selenium.webdriver.chrome.options import Options as ChromeOptions
+        options = ChromeOptions()
+        self.browser = webdriver.Remote(
+            command_executor=selenium_url,
+            options=options
+        )
         self.browser.maximize_window()
-        self.logFile.write('Session started - %s\n' \
-                           % (datetime.now().strftime('%Y-%m-%d %H:%M:%S')))
+        self.logFile.write('Session started - %s\n' % (datetime.now().strftime('%Y-%m-%d %H:%M:%S')))
 
         return self
 
@@ -134,7 +156,6 @@ class InstaPy:
         if not login_user(self.browser, self.username, self.password):
             print('Wrong login data!')
             self.logFile.write('Wrong login data!\n')
-
             self.aborting = True
         else:
             print('Logged in successfully!')
@@ -160,8 +181,8 @@ class InstaPy:
         if self.aborting:
             return self
 
-        if (media not in [None, 'Photo', 'Video']):
-            print('Unkown media type! Treating as "any".')
+        if media not in [None, 'Photo', 'Video']:
+            print('Unknown media type! Treating as "any".')
             media = None
 
         self.comments = comments or []
@@ -196,7 +217,7 @@ class InstaPy:
         return self
 
     def set_ignore_users(self, users=None):
-        """Changes the possible restriction to users, if user who postes
+        """Changes the possible restriction to users, if user who posts
         is one of this, the image won't be liked"""
         if self.aborting:
             return self
@@ -259,7 +280,7 @@ class InstaPy:
         return self
 
     def follow_by_list(self, followlist, times=1):
-        """Allows to follow by any scrapped list"""
+        """Allows to follow by any scraped list"""
         self.follow_times = times or 0
         if self.aborting:
             return self
@@ -273,19 +294,19 @@ class InstaPy:
                 self.logFile.write('Followed: {}\n'.format(str(followed)))
                 followed = 0
             else:
-                print('---> {} has already been followed more than {} times'.format(acc_to_follow,
-                                                                                    str(self.follow_times)))
+                print('---> {} has already been followed more than {} times'.format(
+                    acc_to_follow, str(self.follow_times)))
                 sleep(1)
 
         return self
 
     def set_upper_follower_count(self, limit=None):
-        """Used to chose if a post is liked by the number of likes"""
+        """Used to choose if a post is liked by the number of likes"""
         self.like_by_followers_upper_limit = limit or 0
         return self
 
     def set_lower_follower_count(self, limit=None):
-        """Used to chose if a post is liked by the number of likes"""
+        """Used to choose if a post is liked by the number of likes"""
         self.like_by_followers_lower_limit = limit or 0
         return self
 
@@ -305,7 +326,8 @@ class InstaPy:
         for index, location in enumerate(locations):
             print('Location [{}/{}]'.format(index + 1, len(locations)))
             print('--> {}'.format(location.encode('utf-8')))
-            self.logFile.write('Location [{}/[]]'.format(index + 1, len(locations)))
+            # Fixed format string: was 'Location [{}/[]]' — missing second arg and wrong bracket
+            self.logFile.write('Location [{}/{}]\n'.format(index + 1, len(locations)))
             self.logFile.write('--> {}\n'.format(location.encode('utf-8')))
 
             try:
@@ -400,7 +422,6 @@ class InstaPy:
         return self
 
     def like_by_tags(self, tags=None, amount=50, media=None):
-
         """Likes (default) 50 images per given tag"""
         if self.aborting:
             return self
@@ -416,7 +437,8 @@ class InstaPy:
         for index, tag in enumerate(tags):
             print('Tag [{}/{}]'.format(index + 1, len(tags)))
             print('--> {}'.format(tag.encode('utf-8')))
-            self.logFile.write('Tag [{}/[]]'.format(index + 1, len(tags)))
+            # Fixed format string: was 'Tag [{}/[]]' — missing second arg and wrong bracket
+            self.logFile.write('Tag [{}/{}]\n'.format(index + 1, len(tags)))
             self.logFile.write('--> {}\n'.format(tag.encode('utf-8')))
 
             try:
@@ -516,15 +538,16 @@ class InstaPy:
 
         try:
             if not url:
-                urls = self.browser.find_elements_by_xpath("//main//article//div//div[1]//div[1]//a[1]")
+                from selenium.webdriver.common.by import By
+                urls = self.browser.find_elements(By.XPATH, "//main//article//div//div[1]//div[1]//a[1]")
                 url = urls[0].get_attribute("href")
                 print("new url ", url)
             tags = get_tags(self.browser, url)
             print(tags)
             self.like_by_tags(tags, amount, media)
         except TypeError as err:
-            print('Sorry, an error occured: {}'.format(err))
-            self.logFile.write('Sorry, an error occured: {}\n'.format(err))
+            print('Sorry, an error occurred: {}'.format(err))
+            self.logFile.write('Sorry, an error occurred: {}\n'.format(err))
 
             self.aborting = True
             return self
@@ -547,8 +570,8 @@ class InstaPy:
 
                 return self
             else:
-                print('Sorry, an error occured: {}'.format(err))
-                self.logFile.write('Sorry, an error occured: {}\n'.format(err))
+                print('Sorry, an error occurred: {}'.format(err))
+                self.logFile.write('Sorry, an error occurred: {}\n'.format(err))
                 self.aborting = True
 
                 return self
@@ -557,7 +580,6 @@ class InstaPy:
 
     def like_by_feed(self, amount):
         """Like the users feed"""
-
         if self.aborting:
             return self
 
@@ -569,7 +591,7 @@ class InstaPy:
                 button.click()
                 print('---> Image Liked')
                 sleep(3)
-            except:
+            except Exception:
                 print('Unable to perform Like')
 
         return self
@@ -577,11 +599,15 @@ class InstaPy:
     def end(self):
         """Closes the current session"""
         dump_follow_restriction(self.follow_restrict)
-        self.browser.delete_all_cookies()
-        self.browser.close()
+        if self.browser:
+            self.browser.delete_all_cookies()
+            self.browser.close()
 
-        if self.nogui:
-            self.display.stop()
+        if self.display is not None:
+            try:
+                self.display.stop()
+            except Exception:
+                pass
 
         print('')
         print('Session ended')
@@ -595,5 +621,6 @@ class InstaPy:
         self.logFile.write('-' * 20 + '\n\n')
         self.logFile.close()
 
+        os.makedirs('./logs', exist_ok=True)
         with open('./logs/followed.txt', 'w') as followFile:
             followFile.write(str(self.followed))

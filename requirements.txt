@@ -1,15 +1,18 @@
-selenium~=3.141.0
-clarifai<3.0.0
-pyvirtualdisplay
-emoji
-fastapi
-uvicorn
-pydantic
-webdriver-manager
-requests
-redis
-pandas
-openpyxl
-pdfplumber
-python-multipart
-async-timeout
+selenium>=4.10.0
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+pydantic>=2.0.0
+webdriver-manager>=4.0.0
+requests>=2.31.0
+pandas>=2.0.0
+openpyxl>=3.1.0
+pdfplumber>=0.9.0
+python-multipart>=0.0.6
+# Optional dependencies (install if needed):
+# redis>=4.6.0          # For Redis storage backend
+# async-timeout>=4.0.0  # For older Python compatibility
+# pyvirtualdisplay      # For Linux headless display only
+# clarifai<3.0.0        # For image content checking with Clarifai API
+# emoji>=2.0.0          # For emoji support in comments
+# undetected-chromedriver>=3.5.0  # Alternative to stealth Chrome
+# fake-useragent>=1.3.0           # Alternative user agent rotation

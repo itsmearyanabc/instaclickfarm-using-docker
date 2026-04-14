@@ -1,27 +1,51 @@
+# ============================================================
+# Docker Compose — AWS Production Stack
+# Includes: Web app, Redis, and optional scaling
+# ============================================================
 
 services:
+  # ---------- Main Application ----------
   web:
-    command: uvicorn backend:app --host 0.0.0.0 --port 8000
-    environment:
-      - PYTHONUNBUFFERED=0
-      - REDIS_HOST=redis
-    ports:
-      - "8000:8000"
     build:
       context: .
-      dockerfile: ./docker_conf/python/Dockerfile
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
     depends_on:
-      - selenium
-      - redis
+      redis:
+        condition: service_healthy
     volumes:
-      - ./frontend:/backend/frontend
+      - app-data:/app/data
+      - ./frontend:/app/frontend  # hot-reload frontend in dev
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: "2.0"
+    shm_size: "2gb"  # Required for Chrome's shared memory
+
+  # ---------- Redis (session store + task queue) ----------
   redis:
-    image: redis:alpine
+    image: redis:7-alpine
     ports:
-      - "6378:6379"
-  selenium:
-    image: selenium/standalone-chrome-debug
-    ports:
-      - "5900:5900"
-      - "4444:4444"
-    shm_size: 128M
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  app-data:
+    driver: local
+  redis-data:
+    driver: local

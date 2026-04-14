@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaCreator | Account Factory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="glow-bg-2"></div>
+
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar glass">
+            <div class="brand">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/><path d="M12 8v4l3 3"/></svg>
+                </div>
+                <div>
+                    <h2>InstaCreator</h2>
+                    <small class="version-tag">Account Factory v1.0</small>
+                </div>
+            </div>
+
+            <div class="port-badge">
+                <span class="status-dot online"></span>
+                Running on port <strong>8001</strong>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#" class="active" onclick="showSection('create', event)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                    Create Accounts
+                </a>
+                <a href="#" onclick="showSection('accounts', event)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Created Accounts
+                </a>
+                <a href="#" onclick="showSection('jobs', event)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    Job History
+                </a>
+            </nav>
+
+            <div class="sidebar-stats">
+                <div class="stat-mini">
+                    <div class="stat-mini-row">
+                        <label>Total Created</label>
+                        <span id="s-total" class="accent">0</span>
+                    </div>
+                </div>
+                <div class="stat-mini">
+                    <div class="stat-mini-row">
+                        <label>Running Jobs</label>
+                        <span id="s-running">0</span>
+                    </div>
+                </div>
+                <div class="stat-mini">
+                    <div class="stat-mini-row">
+                        <label>Success Rate</label>
+                        <span id="s-rate" class="accent">--</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Create Section -->
+            <div class="content-body" id="section-create">
+                <div class="page-header">
+                    <h2>🏭 Account Factory</h2>
+                    <p class="subtitle">Automates Instagram signup with temp emails, random identities, and proxy rotation.</p>
+                </div>
+
+                <div class="creator-grid">
+                    <!-- Controls -->
+                    <div class="control-card glass">
+                        <h3>New Batch Job</h3>
+                        <form id="create-form">
+                            <div class="field">
+                                <label>Number of Accounts to Create</label>
+                                <input type="number" id="f-count" value="5" min="1" max="50" required>
+                                <small class="field-hint">Each takes ~2–5 min. Instagram may block some.</small>
+                            </div>
+                            <div class="field">
+                                <label>Proxy to Use</label>
+                                <select id="f-proxy">
+                                    <option value="">No Proxy (use your real IP)</option>
+                                </select>
+                                <small class="field-hint">Reads from main farm's proxy pool.</small>
+                            </div>
+                            <div class="field">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="f-random-proxy"> Use Random Proxy from Pool
+                                </label>
+                            </div>
+                            <button type="submit" class="btn primary-glow full-width" id="start-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                Start Creating Accounts
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Live Log -->
+                    <div class="log-card glass">
+                        <div class="log-header">
+                            <h3>Live Log</h3>
+                            <span id="job-status-badge" class="status-badge cooldown">Idle</span>
+                        </div>
+                        <div class="live-log" id="live-log">
+                            <div class="log-line muted">Waiting for job...</div>
+                        </div>
+                        <div class="progress-row">
+                            <div class="bar" id="job-bar"><div class="fill" id="job-fill" style="width:0%"></div></div>
+                            <span id="job-progress-text">0/0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Job -->
+                <div id="active-job-card" class="glass active-job" style="display:none">
+                    <div class="active-job-header">
+                        <h4>🔄 Active Job: <code id="active-job-id">--</code></h4>
+                        <button class="btn sm danger-outline" onclick="cancelJob()">Cancel</button>
+                    </div>
+                    <div class="active-job-stats">
+                        <div class="aj-stat">
+                            <span id="aj-success">0</span>
+                            <small>Created</small>
+                        </div>
+                        <div class="aj-stat">
+                            <span id="aj-failed">0</span>
+                            <small>Failed</small>
+                        </div>
+                        <div class="aj-stat">
+                            <span id="aj-current">0</span>
+                            <small>Current</small>
+                        </div>
+                        <div class="aj-stat">
+                            <span id="aj-total">0</span>
+                            <small>Total</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accounts Section -->
+            <div class="content-body" id="section-accounts" style="display:none">
+                <div class="page-header">
+                    <h2>📋 Created Accounts</h2>
+                    <div class="header-actions">
+                        <button class="btn secondary" onclick="loadAccounts()">Refresh</button>
+                        <button class="btn primary-glow" onclick="downloadAccounts()">⬇ Download .txt</button>
+                        <button class="btn danger-outline" onclick="clearAccounts()">🗑 Clear All</button>
+                    </div>
+                </div>
+
+                <div class="glass data-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Username</th>
+                                <th>Password</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accounts-list">
+                            <tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:2rem;">No accounts created yet</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Jobs Section -->
+            <div class="content-body" id="section-jobs" style="display:none">
+                <div class="page-header">
+                    <h2>📜 Job History</h2>
+                    <button class="btn secondary" onclick="loadJobs()">Refresh</button>
+                </div>
+                <div class="glass data-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Job ID</th>
+                                <th>Status</th>
+                                <th>Count</th>
+                                <th>Created</th>
+                                <th>Failed</th>
+                                <th>Started</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jobs-list">
+                            <tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:2rem;">No jobs yet</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

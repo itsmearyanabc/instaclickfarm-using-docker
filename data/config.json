@@ -1,0 +1,17 @@
+{
+  "hashtags": [
+    "photography",
+    "nature",
+    "travel"
+  ],
+  "amount": 50,
+  "delay_min": 2,
+  "delay_max": 5,
+  "proxy_index": 13,
+  "view_duration_min": 8,
+  "view_duration_max": 25,
+  "scroll_simulation": true,
+  "stagger_workers": true,
+  "max_concurrent_per_account": 3,
+  "auto_like": false
+}

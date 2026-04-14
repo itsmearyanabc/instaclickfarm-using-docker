@@ -1,0 +1,344 @@
+{
+  "49cc8a8b": {
+    "id": "49cc8a8b",
+    "type": "view_boost",
+    "target_url": "https://www.instagram.com/reel/C5IwVu5pomf/",
+    "worker_count": 3,
+    "accounts_used": [
+      "yearningfr"
+    ],
+    "status": "completed",
+    "progress": 100,
+    "completed": 0,
+    "failed": 3,
+    "started_at": "2026-04-10T13:51:41.855295",
+    "finished_at": "2026-04-10T13:52:24.524758",
+    "log": [
+      "[13:51:48] [yearningfr] Logging in...",
+      "[13:51:54] [yearningfr] Logging in...",
+      "[13:52:02] [yearningfr] Logging in...",
+      "[13:52:10] [yearningfr] Login failed - timeout",
+      "[13:52:17] [yearningfr] Login failed - timeout",
+      "[13:52:24] [yearningfr] Login failed - timeout"
+    ]
+  },
+  "7b95939c": {
+    "id": "7b95939c",
+    "type": "single_account_boost",
+    "target_url": "https://www.instagram.com/reel/C5IwVu5pomf/",
+    "worker_count": 25,
+    "accounts_used": [
+      "yearningfr"
+    ],
+    "status": "stopped",
+    "progress": 92,
+    "completed": 0,
+    "failed": 23,
+    "started_at": "2026-04-10T13:56:33.473320",
+    "finished_at": "2026-04-10T13:59:30.735399",
+    "log": [
+      "[13:56:39] [yearningfr] Logging in...",
+      "[13:56:52] [yearningfr] Logging in...",
+      "[13:57:03] [yearningfr] Login failed - timeout",
+      "[13:57:08] [yearningfr] Logging in...",
+      "[13:57:16] [yearningfr] Login failed - timeout",
+      "[13:57:21] [yearningfr] Logging in...",
+      "[13:57:30] [yearningfr] Login failed - timeout",
+      "[13:57:40] [yearningfr] Logging in...",
+      "[13:57:45] [yearningfr] Login failed - timeout",
+      "[13:57:55] [yearningfr] Logging in...",
+      "[13:58:03] [yearningfr] Logging in...",
+      "[13:58:04] [yearningfr] Login failed - timeout",
+      "[13:58:18] [yearningfr] Login failed - timeout",
+      "[13:58:19] [yearningfr] Logging in...",
+      "[13:58:27] [yearningfr] Login failed - timeout",
+      "[13:58:37] [yearningfr] Logging in...",
+      "[13:58:41] [yearningfr] Login failed - timeout",
+      "[13:58:45] [yearningfr] Logging in...",
+      "[13:58:59] [yearningfr] Login failed - timeout",
+      "[13:59:00] [yearningfr] Logging in...",
+      "[13:59:08] [yearningfr] Login failed - timeout",
+      "[13:59:19] [yearningfr] Logging in...",
+      "[13:59:22] [yearningfr] Login failed - timeout",
+      "[13:59:27] [yearningfr] Logging in...",
+      "[13:59:42] [yearningfr] Logging in...",
+      "[13:59:51] [yearningfr] Error: Message: invalid session id: session deleted as the browser has closed the conne",
+      "[14:00:00] [yearningfr] Logging in...",
+      "[14:00:08] [yearningfr] Logging in...",
+      "[14:00:21] [yearningfr] Logging in...",
+      "[14:00:23] [yearningfr] Login failed - timeout",
+      "[14:00:31] [yearningfr] Login failed - timeout",
+      "[14:00:39] [yearningfr] Logging in...",
+      "[14:00:44] [yearningfr] Login failed - timeout",
+      "[14:00:48] [yearningfr] Logging in...",
+      "[14:01:00] [yearningfr] Logging in...",
+      "[14:01:02] [yearningfr] Login failed - timeout",
+      "[14:01:10] [yearningfr] Login failed - timeout",
+      "[14:01:17] [yearningfr] Logging in...",
+      "[14:01:23] [yearningfr] Login failed - timeout",
+      "[14:01:34] [yearningfr] Logging in...",
+      "[14:01:40] [yearningfr] Login failed - timeout",
+      "[14:01:52] [yearningfr] Logging in...",
+      "[14:01:57] [yearningfr] Login failed - timeout",
+      "[14:02:02] [yearningfr] Error: Message: invalid session id: session deleted as the browser has closed the conne",
+      "[14:02:07] [yearningfr] Logging in...",
+      "[14:02:18] [yearningfr] Logging in...",
+      "[14:02:26] [yearningfr] Error: Message: invalid session id: session deleted as the browser has closed the conne",
+      "[14:02:30] [yearningfr] Login failed - timeout"
+    ]
+  },
+  "0535cfce": {
+    "id": "0535cfce",
+    "type": "view_boost",
+    "target_url": "https://www.instagram.com/reel/C5IwVu5pomf/",
+    "worker_count": 5,
+    "accounts_used": [
+      "yearningfr"
+    ],
+    "status": "completed",
+    "progress": 100,
+    "completed": 0,
+    "failed": 5,
+    "started_at": "2026-04-10T14:08:47.548416",
+    "finished_at": "2026-04-10T14:10:03.314816",
+    "log": [
+      "[14:08:53] [yearningfr] Logging in...",
+      "[14:09:04] [yearningfr] Logging in...",
+      "[14:09:17] [yearningfr] Login failed - timeout",
+      "[14:09:17] [yearningfr] Logging in...",
+      "[14:09:28] [yearningfr] Login failed - timeout",
+      "[14:09:29] [yearningfr] Logging in...",
+      "[14:09:40] [yearningfr] Logging in...",
+      "[14:09:40] [yearningfr] Login failed - timeout",
+      "[14:09:52] [yearningfr] Login failed - timeout",
+      "[14:10:03] [yearningfr] Login failed - timeout"
+    ]
+  },
+  "996759f7": {
+    "id": "996759f7",
+    "type": "view_boost",
+    "target_url": "https://www.instagram.com/reel/C5IwVu5pomf/",
+    "worker_count": 5,
+    "accounts_used": [
+      "yearningfr"
+    ],
+    "status": "completed",
+    "progress": 100,
+    "completed": 0,
+    "failed": 5,
+    "started_at": "2026-04-10T14:34:45.849049",
+    "finished_at": "2026-04-10T14:36:29.202424",
+    "log": [
+      "[14:35:16] [yearningfr] Logging in...",
+      "[14:35:16] [yearningfr] Logging in...",
+      "[14:35:38] [yearningfr] Login failed - timeout",
+      "[14:35:39] [yearningfr] Login failed - timeout",
+      "[14:35:42] [yearningfr] Logging in...",
+      "[14:35:49] [yearningfr] Logging in...",
+      "[14:36:02] [yearningfr] Logging in...",
+      "[14:36:07] [yearningfr] Login failed - timeout",
+      "[14:36:18] [yearningfr] Login failed - timeout",
+      "[14:36:29] [yearningfr] Login failed - timeout"
+    ]
+  },
+  "2bc6ec85": {
+    "id": "2bc6ec85",
+    "type": "single_account_boost",
+    "target_url": "https://www.instagram.com/reel/C5IwVu5pomf/",
+    "worker_count": 9,
+    "accounts_used": [
+      "yearningfr"
+    ],
+    "status": "stopped",
+    "progress": 78,
+    "completed": 0,
+    "failed": 7,
+    "started_at": "2026-04-10T15:07:24.817952",
+    "finished_at": "2026-04-10T15:08:29.672464",
+    "log": [
+      "[15:07:38] [yearningfr] Logging in...",
+      "[15:07:41] [yearningfr] Logging in...",
+      "[15:08:00] [yearningfr] Logging in...",
+      "[15:08:01] [yearningfr] Login failed - timeout",
+      "[15:08:04] [yearningfr] Login failed - timeout",
+      "[15:08:15] [yearningfr] Logging in...",
+      "[15:08:22] [yearningfr] Login failed - timeout",
+      "[15:08:48] [yearningfr] Logging in...",
+      "[15:08:55] [yearningfr] Logging in...",
+      "[15:09:04] [yearningfr] Logging in...",
+      "[15:09:13] [yearningfr] Login failed - timeout",
+      "[15:09:16] [yearningfr] Logging in...",
+      "[15:09:20] [yearningfr] Login failed - timeout",
+      "[15:09:28] [yearningfr] Login failed - timeout",
+      "[15:09:39] [yearningfr] Login failed - timeout"
+    ]
+  },
+  "739f1dd9": {
+    "id": "739f1dd9",
+    "type": "single_account_boost",
+    "target_url": "https://www.instagram.com/reel/C5IwVu5pomf/",
+    "worker_count": 8,
+    "accounts_used": [
+      "yearningfr"
+    ],
+    "status": "completed",
+    "progress": 100,
+    "completed": 0,
+    "failed": 8,
+    "started_at": "2026-04-11T01:10:57.396097",
+    "finished_at": "2026-04-11T01:12:58.454322",
+    "log": [
+      "[01:11:06] [yearningfr] Logging in...",
+      "[01:11:14] [yearningfr] Logging in...",
+      "[01:11:30] [yearningfr] Logging in...",
+      "[01:11:31] [yearningfr] Login failed - timeout",
+      "[01:11:38] [yearningfr] Login failed - timeout",
+      "[01:11:44] [yearningfr] Logging in...",
+      "[01:11:52] [yearningfr] Login failed - timeout",
+      "[01:12:01] [yearningfr] Logging in...",
+      "[01:12:06] [yearningfr] Login failed - timeout",
+      "[01:12:13] [yearningfr] Logging in...",
+      "[01:12:24] [yearningfr] Logging in...",
+      "[01:12:25] [yearningfr] Login failed - timeout",
+      "[01:12:35] [yearningfr] Logging in...",
+      "[01:12:36] [yearningfr] Login failed - timeout",
+      "[01:12:48] [yearningfr] Login failed - timeout",
+      "[01:12:58] [yearningfr] Login failed - timeout"
+    ]
+  },
+  "a0fb8428": {
+    "id": "a0fb8428",
+    "type": "single_account_boost",
+    "target_url": "https://www.instagram.com/reel/C5IwVu5pomf/",
+    "worker_count": 10,
+    "accounts_used": [
+      "yearningfr"
+    ],
+    "status": "completed",
+    "progress": 100,
+    "completed": 1,
+    "failed": 9,
+    "started_at": "2026-04-13T13:36:21.947212",
+    "finished_at": "2026-04-13T13:39:02.119438",
+    "log": [
+      "[13:36:37] [yearningfr] Logging in...",
+      "[13:36:47] [yearningfr] Logging in...",
+      "[13:36:56] [yearningfr] Logging in...",
+      "[13:37:02] [yearningfr] Login failed - timeout",
+      "[13:37:14] [yearningfr] Login failed - timeout",
+      "[13:37:20] [yearningfr] Logging in...",
+      "[13:37:33] [yearningfr] Login failed - timeout",
+      "[13:37:50] [yearningfr] Logging in...",
+      "[13:37:51] [yearningfr] Logging in...",
+      "[13:38:01] [yearningfr] Logging in...",
+      "[13:38:06] [yearningfr] Login failed - timeout",
+      "[13:38:11] [yearningfr] Logging in...",
+      "[13:38:15] [yearningfr] Login failed - timeout",
+      "[13:38:19] [yearningfr] Logging in...",
+      "[13:38:23] [yearningfr] Login successful",
+      "[13:38:26] [yearningfr] Login failed - timeout",
+      "[13:38:27] [yearningfr] Navigating to target...",
+      "[13:38:36] [yearningfr] Login failed - timeout",
+      "[13:38:36] [yearningfr] Logging in...",
+      "[13:38:43] [yearningfr] Viewing post (12s)...",
+      "[13:38:44] [yearningfr] Login failed - timeout",
+      "[13:39:01] [yearningfr] Login failed - timeout",
+      "[13:39:02] [yearningfr] View boost completed!"
+    ]
+  },
+  "a4dee628": {
+    "id": "a4dee628",
+    "type": "view_boost",
+    "target_url": "https://www.instagram.com/reel/C5IwVu5pomf/",
+    "worker_count": 1,
+    "accounts_used": [
+      "yearningfr"
+    ],
+    "status": "completed",
+    "progress": 100,
+    "completed": 0,
+    "failed": 1,
+    "started_at": "2026-04-13T14:48:05.184128",
+    "finished_at": "2026-04-13T14:48:45.614103",
+    "log": [
+      "[14:48:20] [yearningfr] Logging in...",
+      "[14:48:45] [yearningfr] Login failed - timeout"
+    ]
+  },
+  "2e75234f": {
+    "id": "2e75234f",
+    "type": "view_boost",
+    "target_url": "https://www.instagram.com/reel/C5IwVu5pomf/",
+    "worker_count": 1,
+    "accounts_used": [
+      "yearningfr"
+    ],
+    "status": "completed",
+    "progress": 100,
+    "completed": 0,
+    "failed": 1,
+    "started_at": "2026-04-13T14:48:55.800075",
+    "finished_at": "2026-04-13T14:49:31.013096",
+    "log": [
+      "[14:49:07] [yearningfr] Logging in...",
+      "[14:49:31] [yearningfr] Login failed - timeout"
+    ]
+  },
+  "ffd77185": {
+    "id": "ffd77185",
+    "type": "view_boost",
+    "target_url": "https://www.instagram.com/reel/C5IwVu5pomf/",
+    "worker_count": 1,
+    "accounts_used": [
+      "yearningfr"
+    ],
+    "status": "completed",
+    "progress": 100,
+    "completed": 0,
+    "failed": 1,
+    "started_at": "2026-04-13T14:54:02.438373",
+    "finished_at": "2026-04-13T14:55:23.738641",
+    "log": [
+      "[14:54:13] [yearningfr] Logging in...",
+      "[14:55:23] [yearningfr] Login failed - timeout. URL: https://www.instagram.com/accounts/login/?hl=en"
+    ]
+  },
+  "23f487f6": {
+    "id": "23f487f6",
+    "type": "view_boost",
+    "target_url": "https://www.instagram.com/reel/C5IwVu5pomf/",
+    "worker_count": 1,
+    "accounts_used": [
+      "yearningfr"
+    ],
+    "status": "completed",
+    "progress": 100,
+    "completed": 0,
+    "failed": 1,
+    "started_at": "2026-04-13T14:57:53.692064",
+    "finished_at": "2026-04-13T14:59:19.028837",
+    "log": [
+      "[14:58:25] [yearningfr] Logging in...",
+      "[14:59:19] [yearningfr] Password field not found"
+    ]
+  },
+  "8286c616": {
+    "id": "8286c616",
+    "type": "view_boost",
+    "target_url": "https://www.instagram.com/reel/C5IwVu5pomf/",
+    "worker_count": 1,
+    "accounts_used": [
+      "yearningfr"
+    ],
+    "status": "running",
+    "progress": 0,
+    "completed": 0,
+    "failed": 0,
+    "started_at": "2026-04-13T15:04:35.343892",
+    "finished_at": null,
+    "log": [
+      "[15:05:00] [yearningfr] Logging in...",
+      "[15:05:38] [yearningfr] Captcha/Challenge detected! Please solve manually (Waiting 60s...)"
+    ]
+  }
+}

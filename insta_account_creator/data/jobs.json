@@ -1,0 +1,24 @@
+{
+  "cb1d4cb1": {
+    "id": "cb1d4cb1",
+    "count": 5,
+    "proxy": null,
+    "status": "cancelled",
+    "current": 1,
+    "success": 0,
+    "failed": 1,
+    "log": [
+      "[13:34:30] Starting account 1/5...",
+      "  Identity: Hayden Nguyen (@haydennguyen149)",
+      "  Temp email: adpqfsvt@guerrillamailblock.com",
+      "  Opening Instagram signup...",
+      "  Page loaded: https://www.instagram.com/accounts/emailsignup/",
+      "  Title: Instagram",
+      "  Looking for signup form...",
+      "  \u274c Failed: InvalidSessionIdException: Message: invalid session id: session deleted as the b"
+    ],
+    "created_at": "2026-04-13T13:34:29.968016",
+    "finished_at": null,
+    "cancel": true
+  }
+}
