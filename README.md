@@ -5,7 +5,7 @@
 [![built with Selenium](https://img.shields.io/badge/built%20with-Selenium-red.svg)](https://github.com/SeleniumHQ/selenium)
 [![built with Python3](https://img.shields.io/badge/built%20with-Python3-green.svg)](https://www.python.org/)
 
-### Automation Script for “farming” Likes, Comments and Followers on Instagram
+### Automation Script for “farming” Likes, Comments and Followers on Instagram.
 Implemented in Python using the Selenium module.
 
 > **Think this tool is worth supporting?**  
